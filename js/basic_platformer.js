@@ -17,8 +17,40 @@ var player;
 		platform0.x = platform0.width/2;
 		platform0.y = canvas.height - platform0.height/2;
 		platform0.color = "#66ff33";
+
+
+
+	platform1 = new GameObject();
+		platform1.width = 200;
+		platform1.height = 25;
+		platform1.x = platform0.width/2 + 250;
+		platform1.y = canvas.height - 250;
+		platform1.color = "#66ff33";
 		
-	goal = new GameObject({width:24, height:50, x:canvas.width-50, y:100, color:"#00ffff"});
+
+	platform2 = new GameObject();
+		platform2.width = 200;
+		platform2.height = 25;
+		platform2.x = platform0.width/2 + 500;
+		platform2.y = canvas.height - 400;
+		platform2.color = "#66ff33";
+	
+	platform3 = new GameObject();
+		platform3.width = 200;
+		platform3.height = 25;
+		platform3.x = platform0.width/2 + 500;
+		platform3.y = canvas.height - 550;
+		platform3.color = "#66ff33";
+	
+	platform4 = new GameObject();
+		platform4.width = 200;
+		platform4.height = 25;
+		platform4.x = platform0.width/2 + 775;
+		platform4.y = canvas.height - 625;
+		platform4.color = "#66ff33";
+	
+	
+		goal = new GameObject({width:24, height:50, x:canvas.width-50, y:100, color:"#00ffff"});
 	
 
 	var fX = .85;
@@ -95,8 +127,40 @@ function animate()
 		context.drawText("You Win!!!", canvas.width/2, canvas.height/2);
 	}
 	
+
+
+	while(platform1.hitTestPoint(player.bottom()) && player.vy >=0)
+	{
+		player.y--;
+		player.vy = 0;
+		player.canJump = true;
+	}
+
+	while(platform2.hitTestPoint(player.bottom()) && player.vy >=0)
+	{
+		player.y--;
+		player.vy = 0;
+		player.canJump = true;
+	}
+
+	while(platform3.hitTestPoint(player.bottom()) && player.vy >=0)
+	{
+		player.y--;
+		player.vy = 0;
+		player.canJump = true;
+	}
+	while(platform4.hitTestPoint(player.bottom()) && player.vy >=0)
+	{
+		player.y--;
+		player.vy = 0;
+		player.canJump = true;
+	}
 	
 	platform0.drawRect();
+	platform1.drawRect();
+	platform2.drawRect();
+	platform3.drawRect();
+	platform4.drawRect();
 
 	//Show hit points
 	player.drawRect();
